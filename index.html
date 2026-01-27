@@ -1,0 +1,85 @@
+<!-- 1763724127507 -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="./patch/_cloner-v3-36.js"></script>
+<script src="./patch/_cloner-monitor-v1-8.js?/gamemonetize=dressupgames/fnf-girlfriend-multiverse-fashion/"></script>
+<script src="./patch/gamemonetize/_cloner.js"></script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no" />
+    <title>FNF Girlfriend Multiverse Fashion</title>
+   <script type="text/javascript" src="vendor/phaser.min.js"></script>
+    <script type="text/javascript" src="vendor/animation.js"></script>
+    <script>
+        var soundcheck = false
+        var soundstart = 0
+        var soundcheck1 = true
+        window.SDK_OPTIONS = {
+            gameId: "fzarev6vwbk273g4l0gvhhfsoyssvzj3",
+            onEvent: function(a) {
+                switch (a.name) {
+                    case "SDK_GAME_PAUSE":
+                        if (soundcheck) {
+                            soundstart = 1
+                            game.scene.scenes[pageNo].scene.pause()
+                            soundstart = 1
+                            if (!isMuted) {
+                                music.pause()
+                                soundmute.setFrame(1)
+                            }
+                        }
+
+                        break;
+                    case "SDK_GAME_START":
+                       if (soundcheck) {
+                            soundstart = 0
+                            game.scene.scenes[pageNo].scene.resume()
+                            soundstart = 0
+                            if (!isMuted) {
+                                music.resume()
+                                soundmute.setFrame(0)
+                            } else {
+                                music.pause()
+                                soundmute.setFrame(1)
+                            }
+
+                        }
+
+                        break;
+                    case "SDK_READY":
+                        // when sdk is ready
+                        break;
+                }
+            }
+        };
+        (function(a, b, c) {
+            var d = a.getElementsByTagName(b)[0];
+            a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "https://api.gamemonetize.com/sdk.js", d.parentNode.insertBefore(a, d))
+        })(document, "script", "gamemonetize-sdk");
+
+    </script>
+    <style>
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+    </style>
+</head>
+
+<body style= "margin: 0px; padding: 0px; overflow: hidden;">
+    <div id='theGame'>
+
+        <script src="game.js"></script>
+    </div>
+</body>
+
+</html>
+
+
